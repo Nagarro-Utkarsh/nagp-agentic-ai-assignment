@@ -1,0 +1,7 @@
+# Design note
+
+This is an agent rather than a scripted chatbot because the model decides when to call a booking tool and can use its result in a response. The application owns the loop: it sends the conversation to the model, executes permitted tool calls, appends results to the conversation, and repeats until a final answer or the configured step limit. For a booking change, the application returns the tool's actual result directly. The `SessionMemory` instance retains messages across turns in a CLI session.
+
+The application simulates login by selecting a guest record before chat begins. It derives the room from that record and sends `{ guestId, room }` in MCP request metadata for every tool call. The model cannot set that context; `view_booking` accepts an optional requested room only to block requests for another room.
+
+Human approval is enforced in code, not just requested by the system prompt. `agent.config.json` identifies `request_booking_change` as approval-gated. Before making the MCP call, the loop pauses for a yes/no decision. A rejection never reaches the server; an approval adds an internal marker to the MCP request metadata. The server independently refuses changes without that marker. Booking rules then prevent invalid transitions, such as checkout before check-in or check-in before the booked arrival date. A scheduled checkout is saved and its effective status is calculated at read time; there is no background scheduler.

@@ -1,0 +1,17 @@
+# Local assignment and recording notes
+/assignment.txt
+/plan.md
+**/DEMO_SCRIPT.md
+
+# Local credentials
+.env
+.env.*
+!.env.example
+
+# Dependencies, build output, and editor files
+node_modules/
+dist/
+coverage/
+.idea/
+.vscode/
+.DS_Store

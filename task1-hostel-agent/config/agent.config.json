@@ -1,0 +1,4 @@
+{
+  "maxSteps": 5,
+  "approvalTools": ["request_booking_change"]
+}
