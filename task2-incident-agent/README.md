@@ -47,13 +47,3 @@ After the agent, Code validation checks that the team and contact details match 
 5. Execute the workflow manually. The final **Front Desk Report** node returns concise plain text.
 
 Credential IDs/names in the export are placeholders; select valid credentials after import. No API keys, real personal data, or live spreadsheet IDs are included.
-
-### Tests
-
-No n8n instance or external packages are needed for the Code-node tests:
-
-```bash
-node --test
-```
-
-The regression inserts synthetic email addresses, phone numbers, long digit strings, and token-like strings into every text field (including an optional text field), then asserts none appear in the prompt passed to the agent.

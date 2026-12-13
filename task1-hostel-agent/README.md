@@ -11,7 +11,6 @@ npm install
 cp .env.example .env
 # Set OPENAI_API_KEY in .env
 npm run build
-npm test
 npm run dev -- --guest G1 --trace
 ```
 
@@ -30,12 +29,8 @@ The MCP server exposes exactly:
 
 The JSON store is [data/bookings.json](./data/bookings.json); approval and loop settings are in [config/agent.config.json](./config/agent.config.json). The configured `maxSteps` is the maximum tool-call rounds in one user request.
 
-## Reference prompts and traces
+## Reference prompts
 
-```sh
-npm run traces
-```
-
-This writes R1–R4 and a step-limit example into [traces/](./traces/). They are deterministic offline demonstrations: scripted model responses exercise the actual MCP tools, booking rules, context, and approval gate, so no API key is needed. The live LLM chat is available from the CLI commands above.
+Screenshots of R1–R4 from live runs (`npm run dev -- --guest G1 --trace`, logged in as the room 305 guest) are in [screenshots/](./screenshots/).
 
 See [DESIGN_NOTE.md](./DESIGN_NOTE.md) for the architecture summary.
