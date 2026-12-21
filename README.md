@@ -20,4 +20,3 @@ Screenshots of the reference prompts (R1–R4) from live runs are in [task1-host
 
 See [task2-incident-agent/README.md](./task2-incident-agent/README.md) for n8n setup and threshold definitions. Import [task2-incident-agent/workflow/incident_routing.json](./task2-incident-agent/workflow/incident_routing.json), configure Google Sheets and OpenAI credentials, and use [task2-incident-agent/sheets/team_directory.csv](./task2-incident-agent/sheets/team_directory.csv) to populate the `Team Directory` tab.
 
-The workflow export includes synthetic sample inputs and placeholder credential/sheet references; replace them after import. No real credentials or customer data are committed.
